@@ -1,0 +1,21 @@
+{
+  "name": "Bayu Ramazandi - Fullstack Developer",
+  "short_name": "Bayu Ramazandi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#b30000",
+  "description": "Situs pribadi interaktif Bayu Ramazandi, mahasiswa Teknik Informatika dan Fullstack Developer Mobile App dengan desain profesional modern dan gaya dark red tech aesthetic.",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

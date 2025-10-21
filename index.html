@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bayu Ramazandi - Fullstack Developer</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome with async loading -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" async>
+    
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-darker: #111111;
+            --accent-red: #b30000;
+            --accent-red-light: #ff2b2b;
+            --accent-purple: #5500ff;
+            --text-primary: #f0f0f0;
+            --text-secondary: #999;
+            --highlight-gradient: linear-gradient(135deg, rgba(179, 0, 0, 0.4), rgba(85, 0, 255, 0.4));
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+            cursor: none; /* Hide default cursor */
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .bg-darker {
+            background-color: var(--bg-darker);
+        }
+        
+        .text-accent {
+            color: var(--accent-red-light);
+        }
+        
+        .bg-accent {
+            background-color: var(--accent-red);
+        }
+        
+        .border-accent {
+            border-color: var(--accent-red) !important;
+        }
+        
+        .btn-custom {
+            background: transparent;
+            border: 2px solid var(--accent-red);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+            padding: 15px 30px;
+            border-radius: 0;
+            font-size: 1.2rem;
+            margin: 10px;
+        }
+        
+        .btn-custom:hover {
+            background: var(--accent-red);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(179, 0, 0, 0.6);
+        }
+        
+        .btn-custom::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn-custom:hover::before {
+            left: 100%;
+        }
+        
+        .hero-bg {
+            background: radial-gradient(circle at center, rgba(179, 0, 0, 0.2) 0%, rgba(10, 10, 10, 0) 70%);
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        .skill-bar {
+            height: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: var(--highlight-gradient);
+            border-radius: 0;
+            width: 0;
+            transition: width 1.5s ease-in-out;
+            position: relative;
+        }
+        
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shine 2s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .tech-card {
+            background: rgba(17, 17, 17, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(179, 0, 0, 0.2);
+            transition: all 0.5s ease;
+            transform-style: preserve-3d;
+            height: 100%;
+            perspective: 1000px;
+            border-radius: 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(179, 0, 0, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: 0.5s;
+        }
+        
+        .tech-card:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-15px) rotateX(15deg) rotateY(5deg);
+            box-shadow: 0 20px 35px rgba(179, 0, 0, 0.4);
+            border-color: rgba(179, 0, 0, 0.7);
+        }
+        
+        .social-icon {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--accent-red) !important;
+            border-radius: 0;
+            margin: 0 10px;
+        }
+        
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .social-icon:hover::before {
+            left: 100%;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(179, 0, 0, 0.5);
+            background: var(--accent-red);
+        }
+        
+        .social-icon i {
+            color: var(--accent-red);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover i {
+            color: white;
+            transform: scale(1.2);
+        }
+        
+        .profile-img {
+            border: 4px solid var(--accent-red);
+            box-shadow: 0 0 30px rgba(179, 0, 0, 0.7);
+            transition: all 0.5s ease;
+            max-width: 100%;
+            margin: 0 auto;
+            border-radius: 0;
+            animation: pulseBorder 3s infinite;
+        }
+        
+        @keyframes pulseBorder {
+            0% {
+                box-shadow: 0 0 30px rgba(179, 0, 0, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(255, 43, 43, 0.9);
+            }
+            100% {
+                box-shadow: 0 0 30px rgba(179, 0, 0, 0.7);
+            }
+        }
+        
+        .terminal {
+            background: rgba(10, 10, 10, 0.95);
+            border: 2px solid var(--accent-red);
+            box-shadow: 0 0 30px rgba(179, 0, 0, 0.3);
+            border-radius: 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .terminal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(179, 0, 0, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+        
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid var(--accent-red);
+        }
+        
+        .terminal-button {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .terminal-button.close {
+            background: #ff5f56;
+            box-shadow: 0 0 5px #ff5f56;
+        }
+        
+        .terminal-button.minimize {
+            background: #ffbd2e;
+            box-shadow: 0 0 5px #ffbd2e;
+        }
+        
+        .terminal-button.maximize {
+            background: #27c93f;
+            box-shadow: 0 0 5px #27c93f;
+        }
+        
+        .terminal-body {
+            padding: 20px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 16px;
+            height: 350px;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .terminal-text {
+            color: #00ff00;
+            text-shadow: 0 0 5px rgba(0, 255, 0, 0.7);
+            line-height: 1.8;
+        }
+        
+        .terminal-text::before {
+            content: '>'; 
+            color: #ff2b2b;
+            margin-right: 10px;
+            text-shadow: 0 0 5px rgba(255, 43, 43, 0.7);
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 15px rgba(179, 0, 0, 0.8);
+            animation: glowPulse 2s infinite;
+        }
+        
+        @keyframes glowPulse {
+            0% {
+                text-shadow: 0 0 15px rgba(179, 0, 0, 0.8);
+            }
+            50% {
+                text-shadow: 0 0 25px rgba(255, 43, 43, 1);
+            }
+            100% {
+                text-shadow: 0 0 15px rgba(179, 0, 0, 0.8);
+            }
+        }
+        
+        .pulse {
+            animation: pulseButton 2s infinite;
+        }
+        
+        @keyframes pulseButton {
+            0% {
+                box-shadow: 0 0 0 0 rgba(179, 0, 0, 0.5);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(179, 0, 0, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(179, 0, 0, 0);
+            }
+        }
+        
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 70px;
+            text-align: center;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+            padding: 10px 30px;
+            background: rgba(179, 0, 0, 0.1);
+            border: 2px solid var(--accent-red);
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--accent-red);
+            box-shadow: 0 0 10px var(--accent-red);
+        }
+        
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 1s ease;
+        }
+        
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid rgba(179, 0, 0, 0.3);
+            border-top: 6px solid var(--accent-red);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 20px rgba(179, 0, 0, 0.5);
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* 3D Cube Animation */
+        .cube-container {
+            width: 250px;
+            height: 250px;
+            position: relative;
+            margin: 50px auto;
+            transform-style: preserve-3d;
+            transform: rotateX(-25deg) rotateY(-25deg);
+            animation: rotate 15s infinite linear;
+        }
+        
+        .cube-face {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: rgba(179, 0, 0, 0.2);
+            border: 3px solid var(--accent-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: var(--accent-red-light);
+            backdrop-filter: blur(5px);
+            text-shadow: 0 0 10px rgba(255, 43, 43, 0.8);
+        }
+        
+        .cube-face.front  { transform: translateZ(125px); }
+        .cube-face.back   { transform: rotateY(180deg) translateZ(125px); }
+        .cube-face.right  { transform: rotateY(90deg) translateZ(125px); }
+        .cube-face.left   { transform: rotateY(-90deg) translateZ(125px); }
+        .cube-face.top    { transform: rotateX(90deg) translateZ(125px); }
+        .cube-face.bottom { transform: rotateX(-90deg) translateZ(125px); }
+        
+        @keyframes rotate {
+            0% { transform: rotateX(-25deg) rotateY(0deg); }
+            100% { transform: rotateX(-25deg) rotateY(360deg); }
+        }
+        
+        /* Enhanced 3D Profile Section */
+        .profile-section {
+            perspective: 1500px;
+        }
+        
+        .profile-3d-container {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s ease;
+        }
+        
+        .profile-3d-container:hover {
+            transform: rotateY(10deg) rotateX(5deg);
+        }
+        
+        .profile-card {
+            background: linear-gradient(135deg, rgba(179, 0, 0, 0.1), rgba(85, 0, 255, 0.1));
+            border: 3px solid var(--accent-red);
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(179, 0, 0, 0.3);
+            transform: translateZ(50px);
+            animation: floatProfile 6s ease-in-out infinite;
+        }
+        
+        @keyframes floatProfile {
+            0% { transform: translateY(0px) translateZ(50px); }
+            50% { transform: translateY(-25px) translateZ(50px); }
+            100% { transform: translateY(0px) translateZ(50px); }
+        }
+        
+        .skill-container {
+            transform-style: preserve-3d;
+        }
+        
+        .skill-item {
+            margin-bottom: 30px;
+            transform: translateZ(20px);
+            transition: transform 0.3s ease;
+        }
+        
+        .skill-item:hover {
+            transform: translateZ(40px) translateY(-5px);
+        }
+        
+        /* Custom Hacker Cursor */
+        .hacker-cursor {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+        }
+        
+        .cursor-dot {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #00ff00;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #00ff00, 0 0 30px #00ff00;
+            transform: translate(-50%, -50%);
+            transition: all 0.1s ease;
+        }
+        
+        .cursor-trail {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 3px solid #00ff00;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        
+        .cursor-glow {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, rgba(0, 255, 0, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.5;
+        }
+        
+        .cursor-click {
+            animation: cursorClick 0.4s ease;
+        }
+        
+        @keyframes cursorClick {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                box-shadow: 0 0 15px #00ff00, 0 0 30px #00ff00;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(2);
+                box-shadow: 0 0 30px #ff0000, 0 0 50px #ff0000;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                box-shadow: 0 0 15px #00ff00, 0 0 30px #00ff00;
+            }
+        }
+        
+        /* Hacker Page Transition */
+        .hacker-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+            background-image: 
+                radial-gradient(rgba(0, 255, 0, 0.1) 1px, transparent 1px),
+                radial-gradient(rgba(0, 255, 0, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+        
+        .hacker-transition.active {
+            opacity: 1;
+        }
+        
+        .transition-content {
+            text-align: center;
+            color: #00ff00;
+            font-family: 'Share Tech Mono', monospace;
+            position: relative;
+        }
+        
+        .transition-content h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px #00ff00;
+            letter-spacing: 5px;
+            animation: glitch 0.5s infinite;
+        }
+        
+        .progress-bar {
+            width: 400px;
+            height: 6px;
+            background: rgba(0, 255, 0, 0.1);
+            margin: 30px auto;
+            overflow: hidden;
+            border: 1px solid #00ff00;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00ff00, #00cc00);
+            box-shadow: 0 0 15px #00ff00;
+            transition: width 0.1s linear;
+        }
+        
+        /* Cyber Attack Animation */
+        .cyber-attack-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        .cyber-attack-overlay.active {
+            opacity: 1;
+        }
+        
+        .data-theft-element {
+            position: absolute;
+            color: #00ff00;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 16px;
+            opacity: 0;
+            white-space: nowrap;
+            text-shadow: 0 0 10px #00ff00;
+            z-index: 9999;
+        }
+        
+        .data-theft-animation {
+            animation: dataTheft 4s linear forwards;
+        }
+        
+        @keyframes dataTheft {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) translateX(0);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) translateX(calc((var(--end-x) - var(--start-x)) * 1px));
+            }
+        }
+        
+        /* Glitch Effect */
+        @keyframes glitch {
+            0% {
+                transform: translate(0);
+                text-shadow: 0 0 20px #00ff00;
+            }
+            20% {
+                transform: translate(-10px, 5px);
+                text-shadow: -5px 0 red, 5px 0 cyan;
+            }
+            40% {
+                transform: translate(-10px, -5px);
+                text-shadow: -5px 0 red, 5px 0 cyan;
+            }
+            60% {
+                transform: translate(10px, 5px);
+                text-shadow: -5px 0 red, 5px 0 cyan;
+            }
+            80% {
+                transform: translate(10px, -5px);
+                text-shadow: -5px 0 red, 5px 0 cyan;
+            }
+            100% {
+                transform: translate(0);
+                text-shadow: 0 0 20px #00ff00;
+            }
+        }
+        
+        /* Matrix Rain Effect */
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .cube-container {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .cube-face {
+                width: 200px;
+                height: 200px;
+                font-size: 1.5rem;
+            }
+            
+            .cube-face.front  { transform: translateZ(100px); }
+            .cube-face.back   { transform: rotateY(180deg) translateZ(100px); }
+            .cube-face.right  { transform: rotateY(90deg) translateZ(100px); }
+            .cube-face.left   { transform: rotateY(-90deg) translateZ(100px); }
+            .cube-face.top    { transform: rotateX(90deg) translateZ(100px); }
+            .cube-face.bottom { transform: rotateX(-90deg) translateZ(100px); }
+            
+            .social-icon {
+                width: 50px;
+                height: 50px;
+                margin: 0 5px;
+            }
+            
+            .progress-bar {
+                width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="text-center">
+            <div class="spinner mb-4"></div>
+            <h3 class="text-accent glow-text">Memuat Profil Bayu Ramazandi</h3>
+        </div>
+    </div>
+    
+    <!-- Custom Hacker Cursor -->
+    <div class="hacker-cursor">
+        <div class="cursor-dot"></div>
+        <div class="cursor-trail"></div>
+        <div class="cursor-glow"></div>
+    </div>
+    
+    <!-- Hacker Page Transition -->
+    <div class="hacker-transition" id="hacker-transition">
+        <div class="transition-content">
+            <h2>ACCESS GRANTED</h2>
+            <p>Initializing secure connection...</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p id="progress-text">Connecting to bayu@hackerman: ~</p>
+        </div>
+    </div>
+    
+    <!-- Cyber Attack Overlay -->
+    <div class="cyber-attack-overlay" id="cyber-attack-overlay"></div>
+    
+    <!-- Matrix Rain Effect -->
+    <div class="matrix-rain" id="matrix-rain"></div>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg">
+        <div id="particles-js"></div>
+        <div class="container text-center text-white position-relative">
+            <div class="hero-content">
+                <h1 class="display-2 fw-bold mb-4 glow-text">Bayu Ramazandi</h1>
+                <p class="lead fs-2 mb-5">Fullstack Developer — Mobile App & Web Engineer</p>
+                <p class="fs-4 mb-5">Teknik Informatika | NIM 2210031802131</p>
+                
+                <!-- 3D Cube Animation -->
+                <div class="cube-container">
+                    <div class="cube-face front">CODE</div>
+                    <div class="cube-face back">HACK</div>
+                    <div class="cube-face right">BUILD</div>
+                    <div class="cube-face left">DESIGN</div>
+                    <div class="cube-face top">CREATE</div>
+                    <div class="cube-face bottom">DEPLOY</div>
+                </div>
+                
+                <button id="view-profile-btn" class="btn btn-custom px-5 py-3 fs-4 rounded-0 pulse">
+                    Lihat Profil
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="bg-darker profile-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="text-accent">Tentang Saya</h2>
+            </div>
+            
+            <div class="row align-items-center">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <!-- Enhanced 3D Profile Card -->
+                    <div class="profile-3d-container">
+                        <div class="profile-card">
+                            <img src="profil.jpg" alt="Bayu Ramazandi" class="profile-img w-100">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-8">
+                    <p class="lead mb-5 fs-5">
+                        Saya Bayu Ramazandi, mahasiswa Teknik Informatika yang berfokus pada pengembangan aplikasi mobile dan web dengan stack modern. 
+                        Saya menikmati membangun produk digital yang cepat, efisien, dan berorientasi pengguna.
+                    </p>
+                    
+                    <div class="row mb-5">
+                        <div class="col-md-6">
+                            <table class="table table-borderless text-white fs-5">
+                                <tbody>
+                                    <tr>
+                                        <td class="text-secondary">NIM:</td>
+                                        <td>2210031802131</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-secondary">Program Studi:</td>
+                                        <td>Teknik Informatika</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless text-white fs-5">
+                                <tbody>
+                                    <tr>
+                                        <td class="text-secondary">No HP/WA:</td>
+                                        <td>+62 0895 0995 8746</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-secondary">Spesialisasi:</td>
+                                        <td>Fullstack Mobile & Web Developer</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h3 fw-bold mb-4 text-accent">Keahlian</h3>
+                    <div class="skill-container">
+                        <div class="skill-item">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="fs-5">HTML/CSS</span>
+                                <span class="fs-5">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="90"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="fs-5">JavaScript</span>
+                                <span class="fs-5">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="85"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="fs-5">Flutter</span>
+                                <span class="fs-5">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="80"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="fs-5">Node.js</span>
+                                <span class="fs-5">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="75"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Tech Stack Section -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="text-accent">Tech Stack Zone</h2>
+                <p class="text-secondary mt-3 fs-4">Tools yang saya gunakan untuk membangun aplikasi modern.</p>
+            </div>
+            
+            <div class="row" id="tech-stack-container">
+                <!-- Tech cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Project Simulation Section -->
+    <section id="projects" class="bg-darker">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="text-accent">Proyek Simulasi</h2>
+                <p class="text-secondary mt-3 fs-4">Simulasi lingkungan proyek dengan terminal animasi.</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="terminal">
+                        <div class="terminal-header">
+                            <div class="terminal-button close"></div>
+                            <div class="terminal-button minimize"></div>
+                            <div class="terminal-button maximize"></div>
+                            <div class="ms-3 text-accent fs-5">bayu@projects: ~</div>
+                        </div>
+                        <div id="simulation-terminal" class="terminal-body terminal-text">
+                            <!-- Terminal output will be populated by JavaScript -->
+                        </div>
+                        <div class="p-3 border-top border-accent">
+                            <button id="run-simulation-btn" class="btn btn-custom btn-sm">
+                                <i class="fas fa-play me-2"></i>Jalankan Simulasi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Hacker Terminal Section -->
+    <section id="terminal">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="text-accent">Hacker Terminal</h2>
+                <p class="text-secondary mt-3 fs-4">Simulasi terminal hacker dengan efek matrix dan animasi keren.</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="terminal">
+                        <div class="terminal-header">
+                            <div class="terminal-button close"></div>
+                            <div class="terminal-button minimize"></div>
+                            <div class="terminal-button maximize"></div>
+                            <div class="ms-3 text-accent fs-5">bayu@hackerman: ~</div>
+                        </div>
+                        <div id="hacker-terminal" class="terminal-body terminal-text">
+                            <!-- Terminal output will be populated by JavaScript -->
+                        </div>
+                        <div class="p-3 border-top border-accent">
+                            <button id="run-terminal-btn" class="btn btn-custom btn-sm">
+                                <i class="fas fa-play me-2"></i>Jalankan Terminal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="bg-darker">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="text-accent">Kontak</h2>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <form id="contact-form" class="bg-[#111111] p-4 rounded">
+                        <div class="mb-4">
+                            <label for="name" class="form-label fs-5">Nama</label>
+                            <input type="text" class="form-control bg-transparent border-accent text-white fs-5 py-3" id="name" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="form-label fs-5">Email</label>
+                            <input type="email" class="form-control bg-transparent border-accent text-white fs-5 py-3" id="email" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="form-label fs-5">Pesan</label>
+                            <textarea class="form-control bg-transparent border-accent text-white fs-5 py-3" id="message" rows="6" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-custom w-100 py-3 fs-5">Kirim Pesan</button>
+                    </form>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="h-100 d-flex flex-column justify-content-center">
+                        <h3 class="h3 mb-4 text-accent">Terhubung dengan saya</h3>
+                        <p class="mb-5 fs-5">
+                            Tertarik untuk bekerja sama atau memiliki pertanyaan? Jangan ragu untuk menghubungi saya melalui formulir 
+                            atau media sosial di bawah ini.
+                        </p>
+                        
+                        <div class="d-flex justify-content-center">
+                            <a href="#" class="btn rounded-0 social-icon">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="btn rounded-0 social-icon">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="btn rounded-0 social-icon">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-5 text-center text-secondary border-top border-[#222]">
+        <div class="container">
+            <p class="fs-5">&copy; 2025 Bayu Ramazandi — All Rights Reserved</p>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // Tech stack data
+        const techStack = [
+            { name: 'HTML5', icon: 'fab fa-html5', color: '#e34f26' },
+            { name: 'CSS3', icon: 'fab fa-css3-alt', color: '#1572b6' },
+            { name: 'JavaScript', icon: 'fab fa-js', color: '#f7df1e' },
+            { name: 'Flutter', icon: 'fab fa-google', color: '#61dafb' },
+            { name: 'Firebase', icon: 'fab fa-google', color: '#ffca28' },
+            { name: 'Node.js', icon: 'fab fa-node-js', color: '#339933' },
+            { name: 'Express', icon: 'fab fa-node', color: '#ffffff' },
+            { name: 'MySQL', icon: 'fas fa-database', color: '#4479a1' },
+            { name: 'MongoDB', icon: 'fas fa-leaf', color: '#47a248' }
+        ];
+        
+        // Hacker commands and responses
+        const hackerCommands = [
+            { cmd: 'system.scan --network', response: 'Scanning network... Found 24 devices. 3 potential targets identified.' },
+            { cmd: 'target.analyze --ip 192.168.1.105', response: 'Analyzing target system... OS: Linux 5.4.0. Security level: Medium. Vulnerabilities: 2 critical, 5 medium.' },
+            { cmd: 'exploit.deploy --target 192.168.1.105 --module rootkit', response: 'Deploying rootkit... Bypassing firewall... Access granted. Root access obtained.' },
+            { cmd: 'data.extract --source /home/user/confidential', response: 'Extracting confidential data... 24 files downloaded. Encryption: AES-256. Size: 2.4GB.' },
+            { cmd: 'system.cover --tracks', response: 'Covering tracks... Log files deleted. Network traces erased. System clean.' },
+            { cmd: 'transfer.secure --destination darknet.node', response: 'Initiating secure transfer... Connection established. Transfer speed: 128 Mbps. ETA: 2 minutes.' },
+            { cmd: 'session.end', response: 'Session terminated. All activities logged and encrypted. System status: Clean.' }
+        ];
+        
+        // Simulation logs
+        const simulationLogs = [
+            '> Initializing Bayu Apps environment...',
+            '> Loading dependencies...',
+            '> Compiling assets...',
+            '> Starting development server...',
+            '> Server running on http://localhost:3000',
+            '> Deploying Bayu Apps v1.2.0...',
+            '> Optimizing performance...',
+            '> Deploying to cloud servers...',
+            '> Success! Application deployed.'
+        ];
+        
+        // DOM Ready
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide loading screen
+            setTimeout(() => {
+                document.querySelector('.loading-screen').style.opacity = '0';
+                setTimeout(() => {
+                    document.querySelector('.loading-screen').style.display = 'none';
+                }, 1000);
+            }, 3000);
+            
+            // Initialize Particles.js
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 100, density: { enable: true, value_area: 800 } },
+                    color: { value: "#b30000" },
+                    shape: { type: "circle" },
+                    opacity: { value: 0.7, random: true },
+                    size: { value: 4, random: true },
+                    line_linked: { enable: true, distance: 180, color: "#b30000", opacity: 0.3, width: 1.5 },
+                    move: { enable: true, speed: 2, direction: "none", random: true, straight: false, out_mode: "out", bounce: false }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: { onhover: { enable: true, mode: "grab" }, onclick: { enable: true, mode: "push" }, resize: true },
+                    modes: { grab: { distance: 200, line_linked: { opacity: 0.8 } }, push: { particles_nb: 8 } }
+                },
+                retina_detect: true
+            });
+            
+            // Create Matrix Rain Effect
+            createMatrixRain();
+            
+            // Populate tech stack
+            const techContainer = document.getElementById('tech-stack-container');
+            techStack.forEach((tech, index) => {
+                const col = document.createElement('div');
+                col.className = 'col-md-4 col-lg-4 mb-4';
+                col.innerHTML = `
+                    <div class="tech-card p-5 rounded-0 text-center h-100">
+                        <div class="text-accent mb-4">
+                            <i class="${tech.icon} fa-4x" style="color: ${tech.color};"></i>
+                        </div>
+                        <h4 class="fw-bold fs-3">${tech.name}</h4>
+                    </div>
+                `;
+                techContainer.appendChild(col);
+            });
+            
+            // Animate skill bars when they come into view
+            const skillBars = document.querySelectorAll('.skill-progress');
+            const skillBarObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const bar = entry.target;
+                        const width = bar.getAttribute('data-width');
+                        bar.style.width = width + '%';
+                        skillBarObserver.unobserve(bar);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            skillBars.forEach(bar => {
+                skillBarObserver.observe(bar);
+            });
+            
+            // Initialize custom hacker cursor
+            initHackerCursor();
+            
+            // View profile button with hacker transition
+            document.getElementById('view-profile-btn').addEventListener('click', function() {
+                triggerHackerTransition('Accessing Profile Data...', () => {
+                    document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+            
+            // Run simulation button with cyber attack animation
+            document.getElementById('run-simulation-btn').addEventListener('click', function() {
+                triggerCyberAttackAnimation();
+                runSimulation();
+            });
+            
+            // Run terminal button with hacker transition
+            document.getElementById('run-terminal-btn').addEventListener('click', function() {
+                triggerHackerTransition('Initializing Hacker Terminal...', () => {
+                    runHackerTerminal();
+                });
+            });
+            
+            // Contact form submission
+            document.getElementById('contact-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Terima kasih atas pesan Anda! Saya akan segera menghubungi Anda.');
+                this.reset();
+            });
+            
+            // Hacker transition function
+            function triggerHackerTransition(message, callback) {
+                const transition = document.getElementById('hacker-transition');
+                const progressBar = document.getElementById('progress-fill');
+                const progressText = document.getElementById('progress-text');
+                
+                transition.classList.add('active');
+                progressText.textContent = message;
+                
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += Math.random() * 15;
+                    if (progress >= 100) {
+                        progress = 100;
+                        clearInterval(interval);
+                        setTimeout(() => {
+                            transition.classList.remove('active');
+                            if (callback) callback();
+                        }, 800);
+                    }
+                    progressBar.style.width = progress + '%';
+                }, 100);
+            }
+            
+            // Cyber attack animation function
+            function triggerCyberAttackAnimation() {
+                const overlay = document.getElementById('cyber-attack-overlay');
+                overlay.classList.add('active');
+                
+                // Create data theft elements
+                const dataItems = [
+                    '[ENCRYPTED]_CONFIDENTIAL_DATA.txt',
+                    '[SECURE]_FINANCIAL_RECORDS.db',
+                    '[CLASSIFIED]_PERSONAL_INFO.json',
+                    '[PROTECTED]_SECURE_KEYS.pem',
+                    '[HASHED]_PASSWORD_HASHES.csv',
+                    '[SESSION]_USER_SESSIONS.log',
+                    '[PRIVATE]_BANK_ACCOUNTS.dat',
+                    '[SECRET]_PROJECT_PLANS.pdf'
+                ];
+                
+                dataItems.forEach((item, index) => {
+                    setTimeout(() => {
+                        const element = document.createElement('div');
+                        element.className = 'data-theft-element';
+                        element.textContent = item;
+                        element.style.setProperty('--start-x', Math.random() * 100);
+                        element.style.setProperty('--end-x', Math.random() * 100);
+                        element.style.left = Math.random() * 100 + 'vw';
+                        element.style.top = Math.random() * 100 + 'vh';
+                        element.classList.add('data-theft-animation');
+                        
+                        overlay.appendChild(element);
+                        
+                        // Remove element after animation completes
+                        setTimeout(() => {
+                            element.remove();
+                        }, 4000);
+                    }, index * 600);
+                });
+                
+                // Remove overlay after animations complete
+                setTimeout(() => {
+                    overlay.classList.remove('active');
+                }, 5000);
+            }
+            
+            // Custom hacker cursor function
+            function initHackerCursor() {
+                const cursor = document.querySelector('.hacker-cursor');
+                const dot = document.querySelector('.cursor-dot');
+                const trail = document.querySelector('.cursor-trail');
+                const glow = document.querySelector('.cursor-glow');
+                
+                // Track mouse movement
+                document.addEventListener('mousemove', (e) => {
+                    const x = e.clientX;
+                    const y = e.clientY;
+                    
+                    // Update cursor position
+                    cursor.style.left = x + 'px';
+                    cursor.style.top = y + 'px';
+                    
+                    // Add slight delay to trail for smooth effect
+                    setTimeout(() => {
+                        trail.style.left = x + 'px';
+                        trail.style.top = y + 'px';
+                    }, 70);
+                    
+                    // Add larger delay to glow for smoother effect
+                    setTimeout(() => {
+                        glow.style.left = x + 'px';
+                        glow.style.top = y + 'px';
+                    }, 140);
+                });
+                
+                // Click effect
+                document.addEventListener('mousedown', () => {
+                    dot.classList.add('cursor-click');
+                    setTimeout(() => {
+                        dot.classList.remove('cursor-click');
+                    }, 400);
+                });
+                
+                // Hover effect on interactive elements
+                const interactiveElements = document.querySelectorAll('button, a, input, textarea, .social-icon');
+                interactiveElements.forEach(element => {
+                    element.addEventListener('mouseenter', () => {
+                        dot.style.transform = 'translate(-50%, -50%) scale(2)';
+                        dot.style.boxShadow = '0 0 25px #ff0000, 0 0 40px #ff0000';
+                        trail.style.borderColor = '#ff0000';
+                        trail.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                        trail.style.opacity = '1';
+                    });
+                    
+                    element.addEventListener('mouseleave', () => {
+                        dot.style.transform = 'translate(-50%, -50%) scale(1)';
+                        dot.style.boxShadow = '0 0 15px #00ff00, 0 0 30px #00ff00';
+                        trail.style.borderColor = '#00ff00';
+                        trail.style.transform = 'translate(-50%, -50%) scale(1)';
+                        trail.style.opacity = '0.7';
+                    });
+                });
+            }
+            
+            // Matrix rain effect function
+            function createMatrixRain() {
+                const matrixRain = document.getElementById('matrix-rain');
+                const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#@%&*アカサタナハマヤラワイキシチニヒミリウクスツヌフムユルエケセテネヘメレオコソトノホモヨロ";
+                const charArray = chars.split("");
+                const fontSize = 18;
+                const columns = window.innerWidth / fontSize;
+                
+                // Create columns
+                for (let i = 0; i < columns; i++) {
+                    const column = document.createElement('div');
+                    column.style.position = 'absolute';
+                    column.style.top = '-50px';
+                    column.style.left = i * fontSize + 'px';
+                    column.style.width = fontSize + 'px';
+                    column.style.color = '#00ff00';
+                    column.style.fontFamily = "'Share Tech Mono', monospace";
+                    column.style.fontSize = fontSize + 'px';
+                    column.style.textAlign = 'center';
+                    column.style.writingMode = 'vertical-rl';
+                    column.style.textOrientation = 'mixed';
+                    column.style.opacity = Math.random() * 0.5 + 0.2;
+                    
+                    matrixRain.appendChild(column);
+                    
+                    // Animate column
+                    let position = -50;
+                    const speed = Math.random() * 5 + 2;
+                    const length = Math.floor(Math.random() * 20) + 10;
+                    
+                    const moveColumn = () => {
+                        position += speed;
+                        column.style.top = position + 'px';
+                        
+                        // Update characters
+                        let text = '';
+                        for (let j = 0; j < length; j++) {
+                            text += charArray[Math.floor(Math.random() * charArray.length)];
+                        }
+                        column.textContent = text;
+                        
+                        // Reset position when column goes off screen
+                        if (position > window.innerHeight + 100) {
+                            position = -100;
+                            column.style.opacity = Math.random() * 0.5 + 0.2;
+                        }
+                        
+                        requestAnimationFrame(moveColumn);
+                    };
+                    
+                    moveColumn();
+                }
+            }
+            
+            // Simulation function
+            function runSimulation() {
+                const terminal = document.getElementById('simulation-terminal');
+                terminal.innerHTML = '';
+                
+                let i = 0;
+                const interval = setInterval(() => {
+                    if (i < simulationLogs.length) {
+                        const logElement = document.createElement('div');
+                        logElement.textContent = simulationLogs[i];
+                        logElement.className = 'mb-3';
+                        terminal.appendChild(logElement);
+                        terminal.scrollTop = terminal.scrollHeight;
+                        i++;
+                    } else {
+                        clearInterval(interval);
+                    }
+                }, 600);
+            }
+            
+            // Enhanced Hacker terminal function
+            function runHackerTerminal() {
+                const terminal = document.getElementById('hacker-terminal');
+                terminal.innerHTML = '';
+                
+                let i = 0;
+                const interval = setInterval(() => {
+                    if (i < hackerCommands.length) {
+                        // Add command
+                        const cmdElement = document.createElement('div');
+                        cmdElement.innerHTML = '<span style="color:#ff2b2b; text-shadow: 0 0 5px rgba(255, 43, 43, 0.7);">$</span> ' + hackerCommands[i].cmd;
+                        cmdElement.className = 'mb-3';
+                        terminal.appendChild(cmdElement);
+                        
+                        // Add response with typing effect
+                        const responseElement = document.createElement('div');
+                        responseElement.className = 'mb-4';
+                        terminal.appendChild(responseElement);
+                        
+                        let j = 0;
+                        const responseText = hackerCommands[i].response;
+                        const typeInterval = setInterval(() => {
+                            if (j < responseText.length) {
+                                responseElement.textContent += responseText.charAt(j);
+                                terminal.scrollTop = terminal.scrollHeight;
+                                j++;
+                            } else {
+                                clearInterval(typeInterval);
+                            }
+                        }, 30);
+                        
+                        terminal.scrollTop = terminal.scrollHeight;
+                        i++;
+                    } else {
+                        clearInterval(interval);
+                        
+                        // Add completion message
+                        const completeElement = document.createElement('div');
+                        completeElement.innerHTML = '<span style="color:#00ff00; text-shadow: 0 0 5px rgba(0, 255, 0, 0.7);">Operation completed successfully.</span>';
+                        completeElement.className = 'mt-4';
+                        terminal.appendChild(completeElement);
+                        terminal.scrollTop = terminal.scrollHeight;
+                    }
+                }, 2500);
+            }
+        });
+    </script>
+</body>
+</html>
